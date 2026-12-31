@@ -6,8 +6,6 @@
 
 ### 方法一：用 Git
 
-先請 repo 主人把你加為 collaborator，並接受邀請，然後：
-
 fork一個專案
 在tree-code下面新增一個自己得資料夾
 
