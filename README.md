@@ -6,8 +6,11 @@
 
 ### 方法一：用 Git
 
-fork一個專案
-在tree-code下面新增一個自己得資料夾
+1. 按右上角的 **Fork**，把專案複製到自己的帳號。
+2. 在 `tree-code` 下面新增一個自己的資料夾，放入程式碼和 `README.md`（格式如下）。
+3. commit 並 push 到自己的 fork。
+4. 回到這個專案，按 **Pull requests → New pull request → compare across forks**，選自己的 fork 後送出。
+5. 等 repo 主人 merge，就完成了 🎉
 
 ``` 
 tree-code
