@@ -3,6 +3,14 @@ W, H = 39, 22
 frame = 0
 print('\033[2J\033[H', end='')
 while True:
+    col = {
+        '*': '\033[93m',
+        '+': '\033[93m',
+        '|': '\033[33m',
+        '#': '\033[32m',
+        'o': '\033[9' + str(1+frame%6) + 'm',
+        '^': '\033[92m',
+    }
     out = []
     for j in range(H):
         row = ''
@@ -21,7 +29,7 @@ while True:
                     c = '^'
             else:
                 c = ' '
-            row += c
+            row += c if c==' ' else col[c]+c+'\033[0m'
         out.append(row.rstrip())
     print('\033[H' + '\n'.join(out), flush=True)
     frame += 1
