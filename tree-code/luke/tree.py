@@ -10,6 +10,7 @@ while True:
         '#': '\033[32m',
         'o': '\033[9' + str(1+frame%6) + 'm',
         '^': '\033[92m',
+        '.': '\033[97m',
     }
     out = []
     for j in range(H):
@@ -27,10 +28,12 @@ while True:
                     c = 'o'
                 else:
                     c = '^'
+            elif i%6==0 and j==(frame//2+i*7)%H:
+                c = '.'
             else:
                 c = ' '
             row += c if c==' ' else col[c]+c+'\033[0m'
-        out.append(row.rstrip())
+        out.append(row.rstrip() + '\033[K')
     print('\033[H' + '\n'.join(out), flush=True)
     frame += 1
     time.sleep(0.15)
