@@ -34,6 +34,7 @@ while True:
                 c = ' '
             row += c if c==' ' else col[c]+c+'\033[0m'
         out.append(row.rstrip() + '\033[K')
+    out.append('\033[96m' + ('Merry Christmas   '*2)[frame%18:frame%18+18].center(W) + '\033[0m')
     print('\033[H' + '\n'.join(out), flush=True)
     frame += 1
     time.sleep(0.15)
